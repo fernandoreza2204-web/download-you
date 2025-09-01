@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resultados</title>
+</head>
+<body>
+  <h1>Resultados para "{{ query }}"</h1>
+  <ul>
+    {% for v in results %}
+      <li>
+        <b>{{ v.title }}</b> <br>
+        <a href="{{ url_for('download', url=v.webpage_url, mode='video') }}">Descargar MP4</a> |
+        <a href="{{ url_for('download', url=v.webpage_url, mode='audio') }}">Descargar MP3</a>
+      </li>
+    {% endfor %}
+  </ul>
+  <a href="{{ url_for('index') }}">Volver</a>
+</body>
+</html>

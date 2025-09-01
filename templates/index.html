@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>YouDownloader</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; color: #333; margin: 0; padding: 0; }
+        .navbar { background: #ff0000; color: #fff; padding: 1rem; font-size: 1.5rem; }
+        .container { padding: 2rem; }
+        .search-box { width: 100%; padding: .5rem; font-size: 1rem; }
+        .video-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .video-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); overflow: hidden; }
+        .video-card img { width: 100%; height: auto; }
+        .video-info { padding: .5rem; }
+        .video-info h3 { font-size: 1rem; margin: .5rem 0; }
+        .video-info a { text-decoration: none; color: #ff0000; margin-right: .5rem; }
+    </style>
+</head>
+<body>
+    <div class="navbar">YouDownloader</div>
+    <div class="container">
+        <form method="post">
+            <input class="search-box" name="query" placeholder="Buscar en YouTube..." required>
+        </form>
+        {% if videos %}
+        <div class="video-list">
+            {% for v in videos %}
+            <div class="video-card">
+                {% if v.thumbnail %}
+                <img src="{{ v.thumbnail }}" alt="thumbnail">
+                {% endif %}
+                <div class="video-info">
+                    <h3>{{ v.title }}</h3>
+                    <a href="{{ v.webpage_url }}" target="_blank">Ver</a>
+                    <a href="{{ url_for('download', url=v.webpage_url, mode='audio') }}">Audio</a>
+                    <a href="{{ url_for('download', url=v.webpage_url, mode='video') }}">Video</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
